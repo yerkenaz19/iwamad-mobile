@@ -1,16 +1,15 @@
+
 import { initializeApp } from 'firebase/app';
-import { getDatabase } from 'firebase/database';
 import { initializeAuth } from 'firebase/auth';
+import { getDatabase } from 'firebase/database';
 import { persistence } from './authPersistence';
 
 const firebaseConfig = {
-  apiKey: 'AIzaSyDf3upglbqVIYZlKMlMuUS9K-2Pk1unhKY',
-  authDomain: 'iwamad-chat-1b622.firebaseapp.com',
-  databaseURL: 'https://iwamad-chat-1b622-default-rtdb.europe-west1.firebasedatabase.app',
-  projectId: 'iwamad-chat-1b622',
-  storageBucket: 'iwamad-chat-1b622.firebasestorage.app',
-  messagingSenderId: '295733510896',
-  appId: '1:295733510896:web:91d69057ccef217801f835',
+  apiKey: process.env.EXPO_PUBLIC_FIREBASE_API_KEY,
+  authDomain: process.env.EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  databaseURL: process.env.EXPO_PUBLIC_FIREBASE_DATABASE_URL,
+  projectId: process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID,
+  appId: process.env.EXPO_PUBLIC_FIREBASE_APP_ID,
 };
 
 export const app = initializeApp(firebaseConfig);
