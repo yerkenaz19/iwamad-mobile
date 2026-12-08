@@ -1,4 +1,5 @@
 
+import { memo } from 'react'
 import { Pressable, Text, StyleSheet, View } from 'react-native'
 import ReanimatedSwipeable from 'react-native-gesture-handler/ReanimatedSwipeable'
 import Animated, {
@@ -12,16 +13,17 @@ import type { CampusEvent } from '../data/events'
 type EventRowProps = {
   event: CampusEvent
   isSaved: boolean
-  onPress: () => void
-  onToggleSaved: () => void
+  onOpen: (id: number) => void
+  onToggleSaved: (id: number) => void
 }
 
-export default function EventRow({
+export const EventRow = memo(function EventRow({
   event,
   isSaved,
-  onPress,
+  onOpen,
   onToggleSaved,
 }: EventRowProps) {
+  
   return (
     <ReanimatedSwipeable
       friction={2}
@@ -30,7 +32,7 @@ export default function EventRow({
         <Pressable
           style={styles.action}
           onPress={() => {
-            onToggleSaved()
+            onToggleSaved(event.id)
             swipeable.close()
           }}
         >
@@ -50,8 +52,8 @@ export default function EventRow({
             styles.row,
             pressed && styles.pressed,
           ]}
-          onPress={onPress}
-          onLongPress={onToggleSaved}
+          onPress={() => onOpen(event.id)}
+          onLongPress={() => onToggleSaved(event.id)}
         >
           <View>
             <Text style={styles.title}>{event.title}</Text>
@@ -68,7 +70,7 @@ export default function EventRow({
       </Animated.View>
     </ReanimatedSwipeable>
   )
-}
+})
 
 const styles = StyleSheet.create({
   row: {

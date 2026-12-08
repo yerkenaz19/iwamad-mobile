@@ -12,7 +12,11 @@ import {
 import { router } from 'expo-router'
 import { useEvents } from '../../src/hooks/useEvents'
 import { useSavedIds } from '../../src/hooks/useSavedIds'
-import EventRow from '../../src/components/EventRow'
+import { EventRow } from '../../src/components/EventRow'
+
+function openEvent(id: number) {
+  router.push(`/events/${id}`)
+}
 
 export default function EventsScreen() {
   const [search, setSearch] = useState('')
@@ -74,11 +78,11 @@ export default function EventsScreen() {
           <EventRow
             event={item}
             isSaved={savedIds.includes(item.id)}
-            onPress={() => router.push(`/events/${item.id}`)}
-            onToggleSaved={() => toggleSaved(item.id)}
+            onOpen={openEvent}
+            onToggleSaved={toggleSaved}
           />
         )}
-        keyExtractor={(e) => String(e.id)}
+        keyExtractor={(event) => String(event.id)}
         refreshing={isRefetching}
         onRefresh={() => refetch()}
         ListEmptyComponent={() => (
